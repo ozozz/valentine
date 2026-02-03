@@ -60,7 +60,6 @@
       color: white;
     }
 
-    /* Animation الاهتزاز */
     .shake {
       animation: shake 0.3s;
     }
@@ -77,6 +76,7 @@
       position: fixed;
       color: red;
       animation: floatUp 4s linear forwards;
+      pointer-events: none;
     }
 
     @keyframes floatUp {
@@ -125,16 +125,18 @@
     });
 
     yesBtn.addEventListener("click", () => {
+      // replace body with clean pink background
       document.body.innerHTML = `
         <div style="
           height:100vh;
+          width:100vw;
           display:flex;
           flex-direction:column;
           justify-content:center;
           align-items:center;
           background:#ff758c;
           color:white;
-          font-family:Arial;
+          font-family:Arial, sans-serif;
           text-align:center;
           overflow:hidden;
         ">
@@ -146,6 +148,7 @@
         </div>
       `;
 
+      // floating hearts
       setInterval(() => {
         const heart = document.createElement("div");
         heart.innerHTML = "❤️";
@@ -153,10 +156,10 @@
         heart.style.bottom = "-20px";
         heart.style.fontSize = (20 + Math.random() * 30) + "px";
         heart.style.position = "fixed";
-        heart.style.animation = "floatUp 4s linear forwards";
+        heart.style.animation = `floatUp ${(3 + Math.random()*2)}s linear forwards`;
 
         document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 4000);
+        setTimeout(() => heart.remove(), 5000);
       }, 120);
     });
   </script>
